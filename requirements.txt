@@ -1,0 +1,7 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+httpx==0.28.1
+pydantic==2.11.2
+python-dotenv==1.1.0
+beautifulsoup4==4.13.4
+stripe==12.2.0

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - AgentDesk</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+
+.header { background: #1e293b; border-bottom: 1px solid #334155; padding: 16px 24px; }
+.header h1 { font-size: 20px; font-weight: 700; }
+.header h1 span { color: #60a5fa; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+.stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 32px; }
+.stat-box { background: #1e293b; border-radius: 12px; padding: 16px; border: 1px solid #334155; }
+.stat-box .label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .05em; }
+.stat-box .value { font-size: 28px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; }
+.tab { padding: 8px 20px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; background: #1e293b; color: #94a3b8; border: 1px solid #334155; transition: all .15s; }
+.tab.active { background: #334155; color: #f8fafc; }
+.tab:hover { color: #f8fafc; }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; border: 1px solid #334155; }
+.table th { text-align: left; padding: 12px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; background: #0f172a; border-bottom: 1px solid #334155; }
+.table td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #1e293b; }
+.table tr:hover td { background: #334155; }
+
+.status { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.status-active { background: #064e3b; color: #6ee7b7; }
+.status-new { background: #1e3a5f; color: #93c5fd; }
+.status-contacted { background: #3b0764; color: #d8b4fe; }
+
+a { color: #60a5fa; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.empty { text-align: center; padding: 40px; color: #64748b; }
+
+@media (max-width: 768px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .container { padding: 16px; }
+    .table { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1><span>AgentDesk</span> Admin</h1>
+</div>
+
+<div class="container">
+    <div class="stats-row" id="statsRow">
+        <div class="stat-box"><div class="label">Active clients</div><div class="value" id="sClients">-</div></div>
+        <div class="stat-box"><div class="label">Total leads</div><div class="value" id="sLeads">-</div></div>
+        <div class="stat-box"><div class="label">Total conversations</div><div class="value" id="sConvos">-</div></div>
+        <div class="stat-box"><div class="label">Today</div><div class="value" id="sToday">-</div></div>
+        <div class="stat-box"><div class="label">Escalations</div><div class="value" id="sEscalations">-</div></div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('clients')">Clients</div>
+        <div class="tab" onclick="showTab('leads')">Leads</div>
+    </div>
+
+    <div class="panel active" id="panelClients">
+        <table class="table">
+            <thead><tr><th>Business</th><th>Email</th><th>Status</th><th>Convos</th><th>Today</th><th>Since</th><th></th></tr></thead>
+            <tbody id="clientsBody"></tbody>
+        </table>
+    </div>
+
+    <div class="panel" id="panelLeads">
+        <table class="table">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Business</th><th>Website</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="leadsBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+const API = window.location.origin;
+
+function showTab(name) {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    event.target.classList.add("active");
+    document.getElementById("panel" + name.charAt(0).toUpperCase() + name.slice(1)).classList.add("active");
+}
+
+async function load() {
+    const [statsResp, clientsResp, leadsResp] = await Promise.all([
+        fetch(`${API}/api/admin/stats`),
+        fetch(`${API}/api/admin/clients`),
+        fetch(`${API}/api/admin/leads`),
+    ]);
+
+    const stats = await statsResp.json();
+    document.getElementById("sClients").textContent = stats.active_clients;
+    document.getElementById("sLeads").textContent = stats.total_leads;
+    document.getElementById("sConvos").textContent = stats.total_conversations;
+    document.getElementById("sToday").textContent = stats.today_conversations;
+    document.getElementById("sEscalations").textContent = stats.total_escalations;
+
+    const clients = await clientsResp.json();
+    const tbody = document.getElementById("clientsBody");
+    if (!clients.clients.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">No clients yet</td></tr>';
+    } else {
+        tbody.innerHTML = clients.clients.map(c => {
+            const date = new Date(c.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+            return `<tr>
+                <td><strong>${c.business_name}</strong></td>
+                <td>${c.owner_email}</td>
+                <td><span class="status status-${c.status}">${c.status}</span></td>
+                <td>${c.total_conversations}</td>
+                <td>${c.today_conversations}</td>
+                <td>${date}</td>
+                <td><a href="/static/dashboard.html?id=${c.id}">Dashboard</a></td>
+            </tr>`;
+        }).join("");
+    }
+
+    const leads = await leadsResp.json();
+    const ltbody = document.getElementById("leadsBody");
+    if (!leads.leads.length) {
+        ltbody.innerHTML = '<tr><td colspan="7" class="empty">No leads yet</td></tr>';
+    } else {
+        ltbody.innerHTML = leads.leads.map(l => {
+            const date = new Date(l.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+            return `<tr>
+                <td><strong>${l.name}</strong></td>
+                <td>${l.email}</td>
+                <td>${l.phone || "-"}</td>
+                <td>${l.business_name || "-"}</td>
+                <td>${l.website_url ? `<a href="${l.website_url}" target="_blank">${l.website_url}</a>` : "-"}</td>
+                <td><span class="status status-${l.status}">${l.status}</span></td>
+                <td>${date}</td>
+            </tr>`;
+        }).join("");
+    }
+}
+
+load();
+</script>
+</body>
+</html>

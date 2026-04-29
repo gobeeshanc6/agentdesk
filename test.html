@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Salon - Test Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1f2937; }
+        header { background: linear-gradient(135deg, #d946ef, #a855f7); color: #fff; padding: 60px 20px; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 8px; }
+        header p { font-size: 1.1rem; opacity: .9; }
+        main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+        .card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+        .services { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .service { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+        .service span:last-child { color: #d946ef; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Glow Salon</h1>
+        <p>42 Electric Avenue, Brixton - Mon-Sat 9am-7pm</p>
+    </header>
+    <main>
+        <div class="card">
+            <h2>Our Services</h2>
+            <div class="services">
+                <div class="service"><span>Balayage</span><span>From £120</span></div>
+                <div class="service"><span>Full head highlights</span><span>£95-£130</span></div>
+                <div class="service"><span>Cut & blow dry</span><span>£45-£65</span></div>
+                <div class="service"><span>Blow dry</span><span>£30</span></div>
+                <div class="service"><span>Colour refresh</span><span>From £70</span></div>
+                <div class="service"><span>Bridal hair</span><span>£200</span></div>
+                <div class="service"><span>Keratin treatment</span><span>£150</span></div>
+                <div class="service"><span>Men's cut</span><span>£25</span></div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>About Us</h2>
+            <p>Glow Salon is a vibrant, friendly salon in the heart of Brixton. Our team of skilled stylists specialises in colour, cutting, bridal, and extensions.</p>
+        </div>
+    </main>
+
+    <script src="http://localhost:8000/static/widget.js" data-id="glow-salon" data-color="#d946ef"></script>
+</body>
+</html>

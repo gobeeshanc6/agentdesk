@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+agentdesk.db
+*.db-journal
+.venv/
+.superpowers/
+*.png

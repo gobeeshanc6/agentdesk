@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentDesk - AI Employee for Your Business</title>
+    <meta name="description" content="Never miss a customer question again. An AI employee that handles your website chat and email, 24/7. Setup takes 5 minutes. From £79/mo.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="logo">Agent<span>Desk</span></a>
+            <div class="nav-links">
+                <a href="#how">How it works</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#" class="nav-cta" onclick="document.getElementById('heroUrl').focus();return false">Get started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-proof anim-fade-up">
+                    <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <span>Loved by 200+ UK businesses</span>
+                </div>
+                <h1 class="hero-title" id="heroTitle"></h1>
+                <p class="hero-sub anim-fade-up anim-d2">An AI employee that handles your website chat and email, 24/7. Sounds like you. Setup takes 5 minutes.</p>
+                <form class="url-form anim-fade-up anim-d3" id="heroForm">
+                    <input type="text" id="heroUrl" placeholder="yourwebsite.co.uk" required>
+                    <button type="submit">Try it free</button>
+                </form>
+                <p class="hero-note anim-fade-up anim-d4">No sign-up required. See your AI in 30 seconds.</p>
+            </div>
+            <div class="hero-demo anim-fade-left anim-d2">
+                <div class="demo-widget" id="demoWidget"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats bar -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-card anim-on-scroll">
+                <div class="stat-num" data-target="500" data-suffix="+">0</div>
+                <div class="stat-label">questions answered</div>
+            </div>
+            <div class="stat-card anim-on-scroll" data-delay="100">
+                <div class="stat-num" data-target="2" data-suffix="s">0</div>
+                <div class="stat-label">avg response time</div>
+            </div>
+            <div class="stat-card anim-on-scroll" data-delay="200">
+                <div class="stat-num" data-target="94" data-suffix="%">0</div>
+                <div class="stat-label">auto-resolved</div>
+            </div>
+            <div class="stat-card anim-on-scroll" data-delay="300">
+                <div class="stat-num" data-target="5" data-suffix=" min">0</div>
+                <div class="stat-label">setup time</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how" id="how">
+        <div class="container">
+            <h2 class="section-title anim-on-scroll">Up and running in 5 minutes</h2>
+            <div class="steps-grid">
+                <div class="step-card anim-on-scroll">
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg></div>
+                    <div class="step-label">Step 1</div>
+                    <h3>Enter your website</h3>
+                    <p>AI reads your site and learns your services, prices, and hours in seconds.</p>
+                </div>
+                <div class="step-card anim-on-scroll" data-delay="150">
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                    <div class="step-label">Step 2</div>
+                    <h3>Preview and refine</h3>
+                    <p>Chat with your AI assistant. Correct anything it missed. See it in action before it goes live.</p>
+                </div>
+                <div class="step-card anim-on-scroll" data-delay="300">
+                    <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                    <div class="step-label">Step 3</div>
+                    <h3>We set it up</h3>
+                    <p>We handle the install for you. Your AI employee starts answering questions the same day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Big statement -->
+    <section class="statement">
+        <div class="container">
+            <h2 class="statement-title anim-on-scroll">Your customers have questions.<br><span>Right now.</span></h2>
+            <p class="statement-sub anim-on-scroll">Every unanswered message is a lost booking, a missed sale, a customer who went somewhere else. AgentDesk makes sure that never happens.</p>
+        </div>
+    </section>
+
+    <!-- Examples -->
+    <section class="examples">
+        <div class="container">
+            <h2 class="section-title anim-on-scroll">Works for every type of business</h2>
+            <p class="section-sub anim-on-scroll">See how it handles real customer questions</p>
+            <div class="example-tabs anim-on-scroll" id="exampleTabs">
+                <button class="tab active" data-tab="salon">Salon</button>
+                <button class="tab" data-tab="restaurant">Restaurant</button>
+                <button class="tab" data-tab="clinic">Clinic</button>
+                <button class="tab" data-tab="estate">Estate Agent</button>
+            </div>
+            <div class="example-panels" id="examplePanels">
+                <div class="example-panel active" data-panel="salon">
+                    <div class="ex-card anim-on-scroll">
+                        <div class="ex-label">Pricing</div>
+                        <div class="ex-bubble user">"How much is a balayage?"</div>
+                        <div class="ex-bubble assistant">"Balayage starts at £120 for medium length hair. Our colourist Jade specialises in balayage - would you like to book with her?"</div>
+                    </div>
+                    <div class="ex-card anim-on-scroll" data-delay="100">
+                        <div class="ex-label">Booking</div>
+                        <div class="ex-bubble user">"Can I book for Saturday?"</div>
+                        <div class="ex-bubble assistant">"We have slots at 10am, 1pm, and 3:30pm this Saturday. Which works for you? I'll just need a name to confirm."</div>
+                    </div>
+                    <div class="ex-card anim-on-scroll" data-delay="200">
+                        <div class="ex-label">Escalation</div>
+                        <div class="ex-bubble user">"I'm unhappy with my colour job"</div>
+                        <div class="ex-bubble assistant">"I'm sorry to hear that. Could I take your name and number? I'll have our manager call you back today to sort this out."</div>
+                    </div>
+                </div>
+                <div class="example-panel" data-panel="restaurant">
+                    <div class="ex-card">
+                        <div class="ex-label">Menu</div>
+                        <div class="ex-bubble user">"Do you have gluten-free options?"</div>
+                        <div class="ex-bubble assistant">"Yes! We offer gluten-free pizza bases for £2 extra, and our pasta dishes can be made with GF penne. Just let your server know when ordering."</div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-label">Reservation</div>
+                        <div class="ex-bubble user">"Table for 4 on Saturday night?"</div>
+                        <div class="ex-bubble assistant">"We have availability at 6pm and 8:30pm this Saturday. Which would you prefer? I'll need a name and phone number to confirm."</div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-label">Allergy</div>
+                        <div class="ex-bubble user">"My daughter has a nut allergy"</div>
+                        <div class="ex-bubble assistant">"Thank you for letting us know. I'll flag this with our kitchen team. Could I take your booking name so we can prepare accordingly?"</div>
+                    </div>
+                </div>
+                <div class="example-panel" data-panel="clinic">
+                    <div class="ex-card">
+                        <div class="ex-label">Services</div>
+                        <div class="ex-bubble user">"Do you offer sports massage?"</div>
+                        <div class="ex-bubble assistant">"Yes, we offer 30-minute (£40) and 60-minute (£65) sports massage sessions with our therapist James. Would you like to book?"</div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-label">Availability</div>
+                        <div class="ex-bubble user">"Any appointments tomorrow?"</div>
+                        <div class="ex-bubble assistant">"We have availability tomorrow at 9:30am, 11am, and 2pm. Which time works best? I'll need your name and contact number."</div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-label">Insurance</div>
+                        <div class="ex-bubble user">"Do you accept BUPA?"</div>
+                        <div class="ex-bubble assistant">"Yes, we're registered with BUPA, AXA, and Vitality. Please bring your membership details to your appointment."</div>
+                    </div>
+                </div>
+                <div class="example-panel" data-panel="estate">
+                    <div class="ex-card">
+                        <div class="ex-label">Viewing</div>
+                        <div class="ex-bubble user">"Can I view the 3-bed on Oak Lane?"</div>
+                        <div class="ex-bubble assistant">"Of course! We have viewings available Thursday at 4pm and Saturday at 11am. Which suits you? I'll need your name and phone number."</div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-label">Pricing</div>
+                        <div class="ex-bubble user">"What are your fees for selling?"</div>
+                        <div class="ex-bubble assistant">"Our standard fee is 1.2% + VAT, with no upfront costs. We also offer a premium package at 1.8% which includes professional photography and floor plans."</div>
+                    </div>
+                    <div class="ex-card">
+                        <div class="ex-label">Info</div>
+                        <div class="ex-bubble user">"Is the Elm Road flat pet-friendly?"</div>
+                        <div class="ex-bubble assistant">"Let me check with the landlord on that - could I take your email address so I can get back to you with a confirmed answer?"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title anim-on-scroll">One plan. Everything included.</h2>
+            <div class="price-card anim-on-scroll">
+                <div class="price-amount">£79<span>/mo</span></div>
+                <p class="price-desc">No contract. Cancel anytime.</p>
+                <ul class="price-features">
+                    <li>AI chat widget for your website</li>
+                    <li>Email handling included</li>
+                    <li>Booking and escalation notifications</li>
+                    <li>Daily digest and weekly reports</li>
+                    <li>AI that learns and improves</li>
+                    <li>Unlimited conversations</li>
+                </ul>
+                <p class="price-guarantee">14-day money-back guarantee</p>
+                <button class="cta-btn" onclick="document.getElementById('heroUrl').focus()">Get started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="anim-on-scroll">Ready to stop losing customers?</h2>
+            <p class="anim-on-scroll">Enter your website URL and see your AI employee in 30 seconds.</p>
+            <form class="url-form url-form-dark anim-on-scroll" id="footerForm">
+                <input type="text" id="footerUrl" placeholder="yourwebsite.co.uk" required>
+                <button type="submit">Try it free</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner">
+            <span class="logo-sm">Agent<span>Desk</span></span>
+            <span>&copy; 2026 AgentDesk</span>
+        </div>
+    </footer>
+
+    <!-- Onboarding overlay -->
+    <div class="onboarding-overlay" id="onboarding" style="display:none">
+        <div class="onboarding-panel">
+            <button class="onboarding-close" id="onboardingClose">&times;</button>
+
+            <div class="onboarding-step" id="stepScrape">
+                <div class="scrape-loader">
+                    <div class="scrape-icon" id="scrapeIcon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
+                    </div>
+                    <h2 id="scrapeTitle">Connecting to your website...</h2>
+                    <p class="scrape-url" id="scrapeUrl"></p>
+                    <div class="scrape-bar-track">
+                        <div class="scrape-bar-fill" id="scrapeBarFill"></div>
+                    </div>
+                    <div class="scrape-steps" id="scrapeSteps">
+                        <div class="scrape-step" data-step="0">
+                            <div class="scrape-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg></div>
+                            <span>Finding your website</span>
+                        </div>
+                        <div class="scrape-step" data-step="1">
+                            <div class="scrape-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                            <span>Reading your pages</span>
+                        </div>
+                        <div class="scrape-step" data-step="2">
+                            <div class="scrape-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                            <span>Extracting services &amp; prices</span>
+                        </div>
+                        <div class="scrape-step" data-step="3">
+                            <div class="scrape-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                            <span>Learning your hours</span>
+                        </div>
+                        <div class="scrape-step" data-step="4">
+                            <div class="scrape-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/><path d="M12 8v4l3 3"/><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                            <span>Building your AI assistant</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="onboarding-step" id="stepPreview" style="display:none">
+                <h2 id="previewName">Your Business</h2>
+                <p class="preview-subtitle">Try chatting with your AI assistant. Tweak the settings to match your brand.</p>
+                <div class="preview-layout">
+                    <div class="preview-sidebar">
+                        <div class="filter-group">
+                            <label class="filter-label">Tone</label>
+                            <div class="filter-pills" data-filter="tone">
+                                <button class="pill" data-value="professional">Professional</button>
+                                <button class="pill active" data-value="friendly">Friendly</button>
+                                <button class="pill" data-value="casual">Casual</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Response length</label>
+                            <div class="filter-pills" data-filter="length">
+                                <button class="pill active" data-value="concise">Concise</button>
+                                <button class="pill" data-value="detailed">Detailed</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Escalation sensitivity</label>
+                            <div class="filter-pills" data-filter="escalation">
+                                <button class="pill" data-value="low">Low</button>
+                                <button class="pill active" data-value="medium">Medium</button>
+                                <button class="pill" data-value="high">High</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Greeting message</label>
+                            <input type="text" id="filterGreeting" class="filter-input" placeholder="Hi! How can I help you today?">
+                        </div>
+                        <div class="filter-group">
+                            <label class="filter-label">Widget colour</label>
+                            <div class="colour-options" id="colourOptions">
+                                <button class="colour-dot active" data-colour="#1c1917" style="background:#1c1917"></button>
+                                <button class="colour-dot" data-colour="#f59e0b" style="background:#f59e0b"></button>
+                                <button class="colour-dot" data-colour="#3b82f6" style="background:#3b82f6"></button>
+                                <button class="colour-dot" data-colour="#10b981" style="background:#10b981"></button>
+                                <button class="colour-dot" data-colour="#8b5cf6" style="background:#8b5cf6"></button>
+                                <button class="colour-dot" data-colour="#ef4444" style="background:#ef4444"></button>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" id="applyFilters">Apply changes</button>
+                    </div>
+                    <div class="preview-chat">
+                        <div class="preview-chat-header" id="previewChatHeader">
+                            <strong id="previewChatName">Your Business</strong>
+                            <span>Usually replies instantly</span>
+                        </div>
+                        <div class="preview-messages" id="previewMessages"></div>
+                        <div class="preview-qr" id="previewQR"></div>
+                        <div class="preview-input-area">
+                            <input type="text" id="previewInput" placeholder="Try asking a question...">
+                            <button id="previewSend">Send</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="preview-cta">
+                    <button class="cta-btn" id="activateBtn">Looks good - activate on my website</button>
+                </div>
+            </div>
+
+            <div class="onboarding-step" id="stepBooking" style="display:none">
+                <h2>Like what you see? We'll have you live today.</h2>
+                <p class="booking-sub">Book a free 15-minute call. We'll fine-tune your AI together, install it on your site, and have you up and running the same day.</p>
+                <div class="booking-form">
+                    <label class="booking-label">Your name
+                        <input type="text" id="bookingName" placeholder="Jane Smith" required>
+                    </label>
+                    <label class="booking-label">Email address
+                        <input type="email" id="bookingEmail" placeholder="you@business.com" required>
+                    </label>
+                    <label class="booking-label">Phone number (optional)
+                        <input type="tel" id="bookingPhone" placeholder="07700 900000">
+                    </label>
+                    <button class="cta-btn" id="bookCallBtn">Book my free call</button>
+                </div>
+                <p class="booking-note">No payment required. No commitment. Just a quick chat.</p>
+            </div>
+
+            <div class="onboarding-step" id="stepBooked" style="display:none">
+                <div class="success-icon">&#10003;</div>
+                <h2>You're all booked in!</h2>
+                <p class="booked-sub">We'll be in touch within 24 hours to schedule your setup call. In the meantime, feel free to keep testing your AI employee above.</p>
+                <div class="booked-details">
+                    <p>What happens next:</p>
+                    <ol class="next-steps-list">
+                        <li>We call you to understand your business and fine-tune your AI</li>
+                        <li>We install the widget on your website for you</li>
+                        <li>You review it live and approve</li>
+                        <li>Only then do you pay - £79/mo, cancel anytime</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="onboarding.js"></script>
+</body>
+</html>
